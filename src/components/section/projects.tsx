@@ -3,6 +3,7 @@
 import React from "react";
 import { projectData } from "@/data/project";
 import { createSlug } from "@/lib/utils";
+import Decrypt from "@/components/effects/decrypt";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { Prompt } from "@/components/ui/terminal";
 
@@ -15,13 +16,15 @@ const Projects = (): React.JSX.Element => {
         {projectData.map((project, index) => {
           const id = createSlug(project.subtitle);
           const hasImage = project.bgImage.trim().length > 0;
+          const isPublic = project.link !== "#";
 
           return (
             <TiltCard
+              data-spot
               id={id}
               key={index}
-              href={project.link}
-              target="_blank"
+              href={isPublic ? project.link : undefined}
+              target={isPublic ? "_blank" : undefined}
               className="group relative border border-border bg-card/90 transition-colors duration-300 hover:border-primary"
             >
               <div className="flex items-center gap-1.5 border-b border-border px-3 py-2 text-[11px] text-muted-foreground">
@@ -36,7 +39,7 @@ const Projects = (): React.JSX.Element => {
                   <img
                     src={project.bgImage}
                     alt={`${project.title} - ${project.subtitle}`}
-                    className="h-full w-full object-cover grayscale transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
                     loading="lazy"
                   />
                 ) : (
@@ -52,16 +55,20 @@ const Projects = (): React.JSX.Element => {
               <div className="space-y-3 p-5 [transform:translateZ(40px)]">
                 <p className="text-xs uppercase tracking-widest text-accent">{project.title}</p>
                 <h3 className="text-xl font-bold leading-tight text-primary">
-                  {project.subtitle}
+                  <Decrypt text={project.subtitle} />
                 </h3>
-                <p className="text-sm text-muted-foreground line-clamp-3">{project.description}</p>
+                <p className="min-h-[2lh] text-sm text-muted-foreground line-clamp-3">{project.description}</p>
                 <div className="flex items-center justify-between pt-2 text-xs">
                   <span className="text-muted-foreground">
                     $ ./run <span className="text-foreground">{id}</span>
                   </span>
-                  <span className="border border-primary/50 px-3 py-1 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    exec →
-                  </span>
+                  {isPublic ? (
+                    <span className="border border-primary/50 px-3 py-1 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      exec →
+                    </span>
+                  ) : (
+                    <span className="border border-border px-3 py-1 text-muted-foreground">private</span>
+                  )}
                 </div>
               </div>
             </TiltCard>

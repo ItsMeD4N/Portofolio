@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="#fff" font-family="ui-monospace,Consolas,monospace">
+  <defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs>
+  <rect width="320" height="200" fill="#070707"/>
+  <rect width="320" height="200" fill="url(#g)"/>
+  <!-- an isometric barn as a mesh: hidden edges dashed -->
+  <path d="M110 58L214 118M110 58L55 90M110 58V24" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 3"/>
+  <g fill="#fff" fill-opacity=".05" stroke="#fff" stroke-linejoin="round">
+    <path d="M55 90L158 150V116L55 56Z"/>
+    <path d="M158 150L214 118V84L186 74L158 116Z"/>
+    <path d="M55 56L158 116L186 74L82 14Z" fill-opacity=".11"/>
+    <path d="M82 14L110 24L214 84L186 74Z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-opacity=".75">
+    <path d="M197 128V102L176 114V140"/>
+    <path d="M81 81l12 7v12l-12-7zM115 101l12 7v12l-12-7z"/>
+  </g>
+  <g>
+    <circle cx="55" cy="90" r="2.2"/><circle cx="158" cy="150" r="2.2"/><circle cx="214" cy="118" r="2.2"/><circle cx="55" cy="56" r="2.2"/><circle cx="158" cy="116" r="2.2"/>
+    <circle cx="214" cy="84" r="2.2"/><circle cx="82" cy="14" r="2.2"/><circle cx="186" cy="74" r="2.2"/><circle cx="110" cy="24" r="2.2"/>
+  </g>
+  <g font-size="9">
+    <path d="M238 28h7v7h-7zM238 46h7v7h-7zM238 64h7v7h-7zM238 82h7v7h-7z"/>
+    <path d="M238 100h7v7h-7z" fill="none" stroke="#fff"/>
+    <text x="252" y="35">model</text><text x="252" y="53">texture</text><text x="252" y="71">collision</text><text x="252" y="89">lod</text><text x="252" y="107">export</text>
+  </g>
+</svg>

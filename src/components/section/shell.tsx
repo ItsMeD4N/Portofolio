@@ -1,7 +1,9 @@
 "use client";
 
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
+import { stats } from "@/data/overview";
 import { projectData } from "@/data/project";
+import { afterBoot, fxOn, panic, toggleFx } from "@/lib/fx";
 import { DISCORD, socials } from "../layout/footer";
 
 type Line = { text: string; kind: "cmd" | "out" | "hi" | "err" };
@@ -10,9 +12,9 @@ const INTRO: Line[] = [
   { text: "$ whoami", kind: "cmd" },
   { text: "DAN // computer engineering @ ITB", kind: "out" },
   { text: "$ cat passion.txt", kind: "cmd" },
-  { text: "> cyber security    // break it to secure it", kind: "hi" },
-  { text: "> game server dev   // RedM · FiveM", kind: "hi" },
-  { text: "# interactive shell ready. type 'help' and hit enter", kind: "out" },
+  { text: "> cyber security", kind: "hi" },
+  { text: "> game dev   // RedM · FiveM", kind: "hi" },
+  { text: "# type 'help'", kind: "out" },
 ];
 const INTRO_LEN = INTRO.reduce((n, l) => n + l.text.length, 0);
 const COLOR = { cmd: "text-foreground", out: "text-muted-foreground", hi: "text-accent", err: "text-foreground" };
@@ -38,7 +40,10 @@ const COMMANDS: Record<string, { desc: string; run: (args: string[]) => Line[] |
     desc: "list commands",
     run: () => out(...Object.entries(COMMANDS).map(([k, v]) => `  ${k.padEnd(11)}${v.desc}`), "  clear      clear the screen"),
   },
-  whoami: { desc: "who is this guy", run: () => out("DAN // computer engineering @ ITB", "cyber security · RedM / FiveM dev · web dev") },
+  whoami: {
+    desc: "who is this guy",
+    run: () => out("DAN // computer engineering @ ITB", "cyber security · RedM / FiveM dev · web dev", "founder of TheChosenOne (RedM script store)"),
+  },
   ls: { desc: "list files", run: () => out("about.md  experience.log  projects/  contact.sh") },
   cd: {
     desc: "jump to a section (cd projects)",
@@ -46,7 +51,7 @@ const COMMANDS: Record<string, { desc: string; run: (args: string[]) => Line[] |
   },
   projects: {
     desc: "list projects",
-    run: () => out(...projectData.map((p, i) => `  [${i + 1}] ${p.title.padEnd(9)} ${p.subtitle}`), "type 'open <n>' to launch one"),
+    run: () => out(...projectData.map((p, i) => `  [${i + 1}]`.padEnd(7) + `${p.title.padEnd(11)}${p.subtitle}`), "type 'open <n>' to launch one"),
   },
   open: {
     desc: "open project <n>",
@@ -72,14 +77,37 @@ const COMMANDS: Record<string, { desc: string; run: (args: string[]) => Line[] |
   contact: { desc: "send me a message", run: () => (go("contact"), out("→ contact.sh")) },
   sudo: {
     desc: "try it",
-    run: (args) =>
-      args.join(" ") === "hire-me"
-        ? (go("contact"), out("[sudo] password for visitor: ********", "access granted. opening contact.sh ..."))
-        : err("visitor is not in the sudoers file. This incident will be reported."),
+    run: (args) => {
+      const line = args.join(" ");
+      if (line === "hire-me") return (go("contact"), out("[sudo] password for visitor: ********", "access granted. opening contact.sh ..."));
+      if (line.startsWith("rm -rf /")) return (panic(), out("removing everything ..."));
+      return err("visitor is not in the sudoers file. This incident will be reported.");
+    },
+  },
+  neofetch: {
+    desc: "system info",
+    run: () => {
+      const rows = [
+        ["role", "RedM / FiveM + web developer"],
+        ["founder", "TheChosenOne (RedM store)"],
+        ["current", "Satu Cerita Roleplay (600+ players)"],
+        ["school", "computer engineering @ ITB"],
+        ...stats.map((s) => [s.label, `${s.value}${s.suffix}`]),
+      ];
+      return out("dan@0xItsMeDAN", "--------------", ...rows.map(([k, v]) => `${k.padEnd(18)}${v}`));
+    },
+  },
+  matrix: {
+    desc: "follow the white rabbit",
+    run: () => (window.dispatchEvent(new Event("fx:matrix")), out("wake up, visitor...")),
+  },
+  fx: {
+    desc: "toggle animations",
+    run: () => (setTimeout(toggleFx, 400), out(`fx: ${fxOn() ? "off" : "on"}, reloading ...`)),
   },
   echo: { desc: "print text", run: (args) => out(args.join(" ")) },
   date: { desc: "print the date", run: () => out(new Date().toString()) },
-  rm: { desc: "remove files", run: () => err("rm: permission denied. nice try though.") },
+  rm: { desc: "remove files", run: () => err("rm: permission denied. nice try though. (maybe with sudo?)") },
   exit: { desc: "close the session", run: () => out("logout", "...just kidding. you can't leave that easily.") },
 };
 const NAMES = [...Object.keys(COMMANDS), "clear"];
@@ -96,9 +124,15 @@ export default function Shell() {
   const ready = n >= INTRO_LEN;
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setN(INTRO_LEN);
-    const id = setInterval(() => setN((v) => Math.min(v + 1, INTRO_LEN)), 22);
-    return () => clearInterval(id);
+    if (!fxOn()) return setN(INTRO_LEN);
+    let id: ReturnType<typeof setInterval> | undefined;
+    const cancel = afterBoot(() => {
+      id = setInterval(() => setN((v) => Math.min(v + 1, INTRO_LEN)), 22);
+    });
+    return () => {
+      cancel();
+      clearInterval(id);
+    };
   }, []);
 
   // Keep the newest output in view (scrolls the terminal, not the page).

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="#fff" font-family="ui-monospace,Consolas,monospace">
+  <defs>
+    <pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect width="320" height="200" fill="#070707"/>
+  <rect width="320" height="200" fill="url(#g)"/>
+  <!-- candles: deliberately sideways, this card makes no claim about returns -->
+  <g stroke="#fff">
+    <path d="M22 40v46M36 54v50M50 44v42M64 62v50M78 46v46M92 56v48" stroke-opacity=".6"/>
+    <path d="M18 50h8v26h-8zM46 52h8v22h-8zM74 56h8v24h-8z"/>
+    <path d="M32 64h8v28h-8zM60 72h8v28h-8zM88 68h8v24h-8z" fill="#070707"/>
+  </g>
+  <!-- the GRU cell with its loop back into itself -->
+  <g fill="none" stroke="#fff">
+    <rect x="132" y="42" width="76" height="62" rx="10"/>
+    <path d="M152 42C146 12 194 12 188 40" marker-end="url(#a)"/>
+    <circle cx="152" cy="64" r="9"/><circle cx="188" cy="64" r="9"/><rect x="155" y="79" width="30" height="16" rx="3"/>
+    <path d="M102 73h26M212 73h22" marker-end="url(#a)"/>
+    <rect x="238" y="44" width="66" height="58"/>
+  </g>
+  <g text-anchor="middle" font-size="9">
+    <text x="152" y="67">σ</text><text x="188" y="67">σ</text><text x="170" y="90" font-size="8">tanh</text>
+    <text x="170" y="120">GRU · ONNX</text>
+    <text x="271" y="60">order</text><text x="271" y="76">stop</text><text x="271" y="92">take</text>
+  </g>
+  <path d="M238 66h66M238 82h66" stroke="#fff" stroke-opacity=".35"/>
+</svg>

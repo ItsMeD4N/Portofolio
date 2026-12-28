@@ -186,8 +186,147 @@ body {
   overflow-x: clip;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .glitch::before, .glitch::after, .cursor::after {
-    animation: none;
+/* CRT glass: scanlines, vignette and one slow scan beam */
+html:not(.fx-off) body::before,
+html:not(.fx-off) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+html:not(.fx-off) body::before {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px),
+    radial-gradient(ellipse at center, transparent 65%, rgb(0 0 0 / 0.5) 100%);
+}
+html:not(.fx-off) body::after {
+  bottom: auto;
+  height: 30vh;
+  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.035), transparent);
+  animation: scan-beam 9s linear infinite;
+}
+@keyframes scan-beam {
+  from { transform: translateY(-30vh); }
+  to { transform: translateY(100vh); }
+}
+
+/* spotlight: a light and a lit edge that follow the mouse over cards */
+html:not(.fx-off) [data-spot] {
+  position: relative;
+}
+html:not(.fx-off) [data-spot]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #fff, transparent 65%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+html:not(.fx-off) [data-spot]:hover::after {
+  opacity: 1;
+}
+html:not(.fx-off) [data-spot]:hover {
+  background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.08), transparent 70%);
+}
+
+/* the commit line draws itself, and the contribution graph sweeps in, as they scroll into view */
+html:not(.fx-off) .timeline {
+  animation: draw-line linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 45%;
+}
+@keyframes draw-line {
+  from { clip-path: inset(0 -24px 100% -24px); }
+  to { clip-path: inset(-24px -24px -24px -24px); }
+}
+/* one animated box, not one per day: 371 scroll-driven cells halved the frame rate */
+html:not(.fx-off) .gh-sweep {
+  animation: sweep linear both;
+  animation-timeline: view();
+  animation-range: entry 20% cover 40%;
+}
+@keyframes sweep {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* `sudo rm -rf /`: the page shakes apart, then a kernel panic, then it reboots */
+html.panic body > div {
+  animation: shake 0.3s steps(3) 3;
+}
+@keyframes shake {
+  25% { transform: translate(-12px, 4px) skewX(3deg); }
+  50% { transform: translate(10px, -6px) skewX(-4deg); }
+  75% { transform: translate(-6px, 8px); }
+}
+html.panic::after {
+  content: "Kernel panic - not syncing: Attempted to kill init!\A\A[   13.370000] rm -rf / : you actually did it\A[   13.371337] CPU: 0 PID: 1 Comm: visitor\A[   13.381337] ---[ end Kernel panic ]---\A\Arebooting...";
+  white-space: pre-wrap;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: 2rem;
+  background: #000;
+  color: #fff;
+  font: 14px/1.7 ui-monospace, Consolas, monospace; /* the Geist variable only exists from <body> down */
+  animation: panic-in 0s 0.9s backwards;
+}
+@keyframes panic-in {
+  from { visibility: hidden; }
+}
+
+/* motion off: the visitor flipped the fx switch (see lib/fx.ts) */
+html.fx-off .glitch::before,
+html.fx-off .glitch::after,
+html.fx-off .cursor::after,
+html.fx-off .animate-ping {
+  animation: none;
+}
+
+/* boot screen, only while <html> has .booting (set before first paint) */
+.boot {
+  display: none;
+}
+html.booting .boot {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--background);
+  /* never trap the page: goes away by itself if the script dies */
+  animation: boot-gone 0s 6s forwards;
+}
+html.boot-out .boot {
+  animation: boot-gone 0.38s ease-in forwards;
+}
+@keyframes boot-gone {
+  to {
+    clip-path: inset(50% 0);
+    opacity: 0;
+    visibility: hidden;
   }
+}
+
+/* HUD corner brackets around whatever is under the mouse */
+.target-lock {
+  --line: linear-gradient(var(--primary) 0 0);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    var(--line) left top / 10px 1px, var(--line) left top / 1px 10px,
+    var(--line) right top / 10px 1px, var(--line) right top / 1px 10px,
+    var(--line) left bottom / 10px 1px, var(--line) left bottom / 1px 10px,
+    var(--line) right bottom / 10px 1px, var(--line) right bottom / 1px 10px;
+  background-repeat: no-repeat;
+  transition: transform 0.16s ease-out, width 0.16s ease-out, height 0.16s ease-out, opacity 0.16s;
 }

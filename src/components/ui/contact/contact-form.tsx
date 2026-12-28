@@ -45,7 +45,7 @@ const ContactForm = () => {
         <div className="space-y-2 p-6 text-sm">
           <p className="text-muted-foreground">$ send --to dan</p>
           <p className="text-primary">[ok] message delivered.</p>
-          <p className="text-muted-foreground">Thanks for reaching out, I&apos;ll get back to you soon.</p>
+          <p className="text-muted-foreground">Thanks, I&apos;ll reply soon.</p>
           <button type="button" onClick={() => setStatus("idle")} className="cursor text-primary hover:underline">
             ./send-another
           </button>
@@ -53,7 +53,7 @@ const ContactForm = () => {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5 p-6 text-sm">
           <p className="text-muted-foreground">
-            <span className="text-primary">#</span> Got a question or a project in mind? Drop a line.
+            <span className="text-primary">#</span> Have a project? Say hi.
           </p>
           {/* honeypot: bots fill it, FormSubmit drops those submissions */}
           <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -67,7 +67,7 @@ const ContactForm = () => {
           </label>
           <label className="block space-y-1">
             <span className="text-accent">&gt; message:</span>
-            <textarea name="message" rows={4} placeholder="tell me what you're building..." required maxLength={5000} className={`${field} resize-none`} />
+            <textarea name="message" rows={4} placeholder="what are you building?" required maxLength={5000} className={`${field} resize-none`} />
           </label>
           {status === "error" && (
             <p className="text-foreground" role="alert">

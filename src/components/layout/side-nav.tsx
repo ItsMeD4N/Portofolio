@@ -51,17 +51,13 @@ const SideNav = ({ children }: { children: React.ReactNode }) => {
       { rootMargin: "-40% 0px -60% 0px" }
     );
 
-    sectionsToObserve.forEach((selector) => {
-      const element = document.querySelector(selector);
-      if (element) observer.observe(element);
-    });
+    // by id, not querySelector: a slug may start with a digit ("0x UI Suite"), which is not a valid selector
+    const elements = sectionsToObserve
+      .map((hash) => document.getElementById(hash.slice(1)))
+      .filter((el) => el !== null);
+    elements.forEach((el) => observer.observe(el));
 
-    return () => {
-      sectionsToObserve.forEach((selector) => {
-        const element = document.querySelector(selector);
-        if (element) observer.unobserve(element);
-      });
-    };
+    return () => observer.disconnect();
   }, []);
 
   const closeSidebar = () => setIsSidebarOpen(false);

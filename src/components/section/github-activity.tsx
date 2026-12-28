@@ -42,7 +42,7 @@ export default async function GithubActivity() {
           className="block space-y-4 p-5 md:p-7"
         >
           {/* justify-end + overflow-hidden: narrow screens drop the oldest weeks instead of scrolling */}
-          <div className="flex justify-end overflow-hidden" aria-hidden>
+          <div className="gh-sweep flex justify-end overflow-hidden" aria-hidden>
             <div className="grid grid-flow-col grid-rows-7 gap-[3px]">
               {Array.from({ length: weeks }, (_, c) =>
                 data.grid.map((row, r) => (

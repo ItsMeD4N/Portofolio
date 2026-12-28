@@ -44,3 +44,9 @@ export const skills = [
     link: "https://img.icons8.com/?size=100&id=13679&format=png&color=000000",
   },
 ] as const;
+
+export const stats = [
+  { value: 5, suffix: "", label: "years_experience" },
+  { value: 50, suffix: "+", label: "projects_shipped" },
+  { value: 5, suffix: "", label: "in_progress" },
+];

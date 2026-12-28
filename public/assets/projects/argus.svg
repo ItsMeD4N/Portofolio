@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="#fff" font-family="ui-monospace,Consolas,monospace">
+  <defs>
+    <pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+    <!-- Argus Panoptes: the watchman with many eyes -->
+    <g id="eye"><path d="M-13 0Q0-10 13 0Q0 10-13 0Z" fill="none" stroke="#fff"/><circle r="2.8"/></g>
+  </defs>
+  <rect width="320" height="200" fill="#070707"/>
+  <rect width="320" height="200" fill="url(#g)"/>
+  <g opacity=".55">
+    <use href="#eye" x="282" y="72"/><use href="#eye" x="246" y="35"/><use href="#eye" x="160" y="20"/><use href="#eye" x="74" y="35"/>
+    <use href="#eye" x="38" y="72"/><use href="#eye" x="74" y="109"/><use href="#eye" x="160" y="123"/><use href="#eye" x="246" y="109"/>
+  </g>
+  <g fill="none" stroke="#fff">
+    <path d="M96 72Q160 24 224 72Q160 120 96 72Z" stroke-width="1.5"/>
+    <circle cx="160" cy="72" r="22"/>
+    <circle cx="160" cy="72" r="15" stroke-dasharray="2 3"/>
+    <path d="M160 72H96M160 72h64" stroke-opacity=".25"/>
+  </g>
+  <circle cx="160" cy="72" r="7"/>
+  <circle cx="164" cy="68" r="2" fill="#070707"/>
+  <!-- minute-by-minute replay -->
+  <path d="M40 148h240" stroke="#fff" stroke-opacity=".35"/>
+  <path d="M40 144v8M64 144v8M88 144v8M112 144v8M136 144v8M160 144v8M184 144v8M208 144v8M232 144v8M256 144v8M280 144v8" stroke="#fff" stroke-opacity=".35"/>
+  <path d="M40 148h144" stroke="#fff" stroke-width="2"/>
+  <path d="M184 141l11 7-11 7z"/>
+  <text x="280" y="138" font-size="8" text-anchor="end" fill-opacity=".6">replay · 1m</text>
+</svg>

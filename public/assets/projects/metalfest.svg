@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="#fff" font-family="ui-monospace,Consolas,monospace">
+  <defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs>
+  <rect width="320" height="200" fill="#070707"/>
+  <rect width="320" height="200" fill="url(#g)"/>
+  <path d="M18 18h58v22H18zM94 18h58v22H94zM170 18h58v22h-58zM246 18h58v22h-58z" fill="none" stroke="#fff" stroke-opacity=".8"/>
+  <path d="M76 29h18M152 29h18M228 29h18" stroke="#fff" stroke-dasharray="3 3"/>
+  <g font-size="9" text-anchor="middle">
+    <text x="47" y="32">register</text><text x="123" y="32">submit</text><text x="199" y="32">judge</text><text x="275" y="32">rank</text>
+  </g>
+  <!-- tie-aware ranking: two second places, then fourth, under the quota line -->
+  <g font-size="10">
+    <text x="30" y="67">#1</text><text x="30" y="83">#2</text><text x="30" y="99">#2</text><text x="30" y="125" fill-opacity=".5">#4</text>
+  </g>
+  <rect x="54" y="59" width="236" height="10"/>
+  <rect x="54" y="75" width="188" height="10" fill-opacity=".7"/>
+  <rect x="54" y="91" width="188" height="10" fill-opacity=".7"/>
+  <path d="M30 109H254" stroke="#fff" stroke-opacity=".6" stroke-dasharray="4 4"/>
+  <text x="290" y="112" font-size="8" text-anchor="end" fill-opacity=".6">quota</text>
+  <rect x="54" y="117" width="128" height="10" fill-opacity=".22"/>
+</svg>

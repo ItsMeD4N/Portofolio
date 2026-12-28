@@ -17,6 +17,8 @@ export const { docs, meta } = defineDocs({
   docs: {
     schema: frontmatterSchema.extend({
       date: z.string(),
+      current: z.boolean().optional(),
+      pinned: z.boolean().optional(), // listed above everything else, whatever its date
       tags: z.array(z.string()).optional(),
       version: z.string().optional(),
     }),

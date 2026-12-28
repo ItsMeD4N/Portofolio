@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { afterBoot, fxOn } from "@/lib/fx";
 
 // Types `text` out once it scrolls into view. The untyped remainder is rendered
 // invisible so the layout doesn't shift; the cursor sits after the typed part.
@@ -10,20 +11,24 @@ export function Typewriter({ text, speed = 45, className }: { text: string; spee
   const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setN(text.length);
+    if (!fxOn()) return setN(text.length);
     let id: ReturnType<typeof setInterval> | undefined;
+    let cancel = () => {};
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      let i = 0;
-      id = setInterval(() => {
-        setN(++i);
-        if (i >= text.length) clearInterval(id);
-      }, speed);
+      cancel = afterBoot(() => {
+        let i = 0;
+        id = setInterval(() => {
+          setN(++i);
+          if (i >= text.length) clearInterval(id);
+        }, speed);
+      });
     });
     if (ref.current) io.observe(ref.current);
     return () => {
       io.disconnect();
+      cancel();
       clearInterval(id);
     };
   }, [text, speed]);
@@ -47,7 +52,7 @@ export function TerminalWindow({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("border border-border bg-card/90", className)}>
+    <div data-spot className={cn("border border-border bg-card/90", className)}>
       <div className="flex items-center gap-2 border-b border-border px-3 py-2 text-xs text-muted-foreground">
         <span className="size-2.5 rounded-full border border-muted-foreground" />
         <span className="size-2.5 rounded-full border border-muted-foreground" />
